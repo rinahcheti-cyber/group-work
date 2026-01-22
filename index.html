@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Egerton University Transport Department - Providing reliable transportation services for students and staff">
+  <meta name="keywords" content="Egerton University, transport, bus services, vehicle maintenance, transportation">
+  <title>Egerton University Transport Department - Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="images/logo.jpeg">
+  <style>
+    /* Reset and base styles */
+    :root {
+      --primary-blue: #003366;
+      --secondary-blue: #0059b3;
+      --accent-blue: #cce6ff;
+      --light-bg: #f9f9f9;
+      --white: #ffffff;
+      --dark-text: #222222;
+      --medium-text: #444444;
+      --light-text: #666666;
+      --border-color: #dddddd;
+      --card-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header and navigation */
+    header {
+      background-color: var(--primary-blue);
+      color: var(--white);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo img {
+      height: 55px;
+      border-radius: 5px;
+      border: 2px solid var(--accent-blue);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo figcaption {
+      font-size: 0.9rem;
+      color: var(--accent-blue);
+      text-align: left;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* Mobile menu icon */
+    .menu-icon {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      padding: 0.5rem;
+      background: transparent;
+      border: none;
+      z-index: 1001;
+    }
+
+    .menu-icon span {
+      width: 25px;
+      height: 3px;
+      background: var(--white);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .menu-icon.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .menu-icon.active span:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+
+    .menu-icon.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Navigation menu */
+    .nav-menu {
+      background-color: var(--primary-blue);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: var(--transition);
+    }
+
+    .nav-menu ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav-menu a {
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 500;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-menu a:hover, .nav-menu a:focus {
+      background-color: var(--secondary-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .nav-menu a:focus {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background-color: var(--accent-blue);
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover::after {
+      width: 80%;
+    }
+
+    /* Main content */
+    main {
+      padding: 2rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section.main {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+
+    section.main:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      color: var(--primary-blue);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.8rem;
+      position: relative;
+      padding-bottom: 0.8rem;
+    }
+
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background-color: var(--secondary-blue);
+      border-radius: 2px;
+    }
+
+    section.main p {
+      color: var(--medium-text);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    section.main b {
+      color: var(--primary-blue);
+    }
+
+    /* Services list */
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .services-list li {
+      background-color: #f8fbff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      border-left: 4px solid var(--secondary-blue);
+      transition: var(--transition);
+    }
+
+    .services-list li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .services-list h3 {
+      color: var(--primary-blue);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1.2rem;
+    }
+
+    .services-list p {
+      color: var(--light-text);
+      line-height: 1.7;
+    }
+
+    /* Services gallery */
+    section.main ul:not(.services-list) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    section.main ul:not(.services-list) li {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .view {
+      background-color: var(--accent-blue);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: var(--transition);
+    }
+
+    .view:hover {
+      background-color: var(--secondary-blue);
+      color: var(--white);
+      transform: translateX(5px);
+    }
+
+    .view:before {
+      content: '✓';
+      font-weight: bold;
+    }
+
+    section.main img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: var(--transition);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    section.main img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-blue);
+      color: var(--white);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    footer h3 {
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    footer p {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--accent-blue);
+      transition: var(--transition);
+    }
+
+    footer a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .copyright {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 1024px) {
+      .services-list {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      
+      section.main ul:not(.services-list) {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 0.7rem 1rem;
+      }
+      
+      .menu-icon {
+        display: flex;
+      }
+      
+      .nav-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        display: none;
+        z-index: 999;
+        animation: slideDown 0.3s ease;
+      }
+      
+      @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .nav-menu.active {
+        display: block;
+      }
+      
+      .nav-menu ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem;
+      }
+      
+      .nav-menu a {
+        padding: 1rem;
+        border-radius: 6px;
+        justify-content: flex-start;
+      }
+      
+      .nav-menu a:hover {
+        transform: translateX(5px);
+      }
+      
+      main {
+        padding: 1.5rem 1rem;
+      }
+      
+      section.main {
+        padding: 1.5rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      .services-list, 
+      section.main ul:not(.services-list) {
+        grid-template-columns: 1fr;
+      }
+      
+      footer {
+        padding: 2rem 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      
+      .logo img {
+        height: 50px;
+      }
+      
+      .logo figcaption {
+        font-size: 0.8rem;
+      }
+      
+      section.main {
+        padding: 1.2rem;
+      }
+      
+      h2 {
+        font-size: 1.3rem;
+      }
+      
+      footer h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="main-header">  
+     <div class="logo">      
+      <figure>              
+       <img src="images/logo.jpeg" alt="Egerton University Logo">
+       <div class="logo-text">
+          <figcaption>TRANSPORT DEPARTMENT</figcaption>
+        </div>
+      </figure>
+     </div>
+    <button class="menu-icon" id="menu-icon" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span>  
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+  
+  <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+    <ul>
+      <li><a href="staff.html"><i class="fas fa-users"></i> Staff</a></li>            
+      <li><a href="timetable.html"><i class="fas fa-calendar-check"></i> Timetable Schedule</a></li>                       
+      <li><a href="booking.html"><i class="fas fa-book"></i> Booking Section</a></li>                        
+      <li><a href="emergency.html"><i class="fas fa-first-aid"></i> Emergency Alert</a></li>    
+    </ul>
+  </nav>
+  
+  <main>
+    <section class="main">
+      <h2><i class="fas fa-info-circle"></i> About Us</h2>
+      <p>The Egerton University Transport Department is a vital component of the university's infrastructure, <b>responsible for managing and coordinating transportation-related activities for students, staff, and faculty.</b> Located within the university's premises, the department plays a crucial role in ensuring the smooth movement of people and goods, thereby supporting the academic and administrative functions of the institution.</p>
+    </section>      
+                   
+    <section class="main">
+      <h2><i class="fas fa-eye"></i> Vision</h2>
+      <p>The Transport Department at Egerton University has a vision to <b>"Be exemplary among Kenyan Universities in providing transport services".</b> This vision reflects the department's commitment to excellence and its goal of setting a high standard for transport services among Kenyan universities.</p>   
+    </section> 
+            
+    <section class="main">
+      <h2 class="section-title"><i class="fas fa-bullseye"></i> Mission</h2>
+      <ul class="services-list">
+        <li>
+          <h3><i class="fas fa-bus"></i> Efficient Transport Services</h3>
+          <p>Providing reliable and efficient transportation for students, staff, and university activities</p>
+        </li>
+        <li>
+          <h3><i class="fas fa-car"></i> Vehicle Maintenance</h3>
+          <p>Ensuring university vehicles are well-maintained through preventive and corrective maintenance services</p>
+        </li>
+        <li>
+          <h3><i class="fas fa-users"></i> Support for University Activities</h3>
+          <p>Facilitating transportation for academic, research, and extracurricular functions across all campuses</p>
+        </li>                                        
+      </ul>
+    </section>
+   
+    <section class="main">
+      <h2 class="section-title"><i class="fas fa-bullseye"></i> Objectives</h2>
+      <ul class="services-list">
+        <li>
+          <h3><i class="fas fa-bus"></i> Transport</h3>
+          <p>To provide effective, reliable and safe transportation services for all university community members.</p>
+        </li>
+        <li>
+          <h3><i class="fas fa-book"></i> Academics</h3>
+          <p>To enhance research and administrative activities through timely transportation support.</p>
+        </li>                                                                                    
+      </ul>
+    </section>
+
+    <section class="main">
+      <h2><i class="fas fa-hands-helping"></i> Services</h2>
+      <ul>
+        <li>
+          <div class="view">Academic trips</div>
+          <img src="images/images (4).jpeg" alt="Students boarding a bus for academic trip">
+        </li>
+        <li>
+          <div class="view">Research Student and Staff fieldwork</div>
+          <img src="images/images (1).jpeg" alt="University vehicle for research fieldwork">
+        </li>
+        <li>
+          <div class="view">Extra-curricular functions</div>
+          <img src="images/images (3).jpeg" alt="Bus for sports and extracurricular activities">
+        </li>
+        <li>
+          <div class="view">Funeral transport for student and staff</div>
+          <img src="images/images (2).jpeg" alt="University vehicle for funeral services">
+        </li>
+      </ul>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <h3>Contact Us</h3>
+    <p><i class="fas fa-phone"></i> <b>Phone:</b> 0701779262</p>
+    <p><i class="fas fa-envelope"></i> <b>Email:</b> <a href="mailto:transport@egerton.ac.ke">Transport Department</a></p>
+    <p><i class="fas fa-map-marker-alt"></i> <b>Location:</b> Transport Department, Main Campus, Egerton University</p>
+    <p class="copyright">&copy; 2025 Egerton University. All rights reserved. <br>Providing exemplary transport services for the university community.</p>
+  </footer>
+    
+  <script>
+    // Mobile menu toggle
+    const menuIcon = document.getElementById('menu-icon');
+    const navMenu = document.getElementById('nav-menu');
+    let isOpen = false;
+
+    menuIcon.addEventListener('click', () => {
+      isOpen = !isOpen;
+      menuIcon.classList.toggle('active');
+      menuIcon.setAttribute('aria-expanded', isOpen);
+      navMenu.classList.toggle('active');
+      
+      // Close menu when clicking a link
+      if (isOpen) {
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+          link.addEventListener('click', () => {
+            menuIcon.classList.remove('active');
+            menuIcon.setAttribute('aria-expanded', false);
+            navMenu.classList.remove('active');
+            isOpen = false;
+          });
+        });
+      }
+    });
+
+    // Accessibility improvements
+    document.addEventListener('keydown', (e) => {
+      // Close menu on Escape key
+      if (e.key === 'Escape' && isOpen) {
+        menuIcon.classList.remove('active');
+        menuIcon.setAttribute('aria-expanded', false);
+        navMenu.classList.remove('active');
+        isOpen = false;
+      }
+      
+      // Navigate menu with arrow keys when open
+      if (isOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();
+        const links = document.querySelectorAll('.nav-menu a');
+        const currentIndex = Array.from(links).indexOf(document.activeElement);
+        
+        if (e.key === 'ArrowDown') {
+          const nextIndex = (currentIndex + 1) % links.length;
+          links[nextIndex].focus();
+        } else if (e.key === 'ArrowUp') {
+          const prevIndex = currentIndex > 0 ? currentIndex - 1 : links.length - 1;
+          links[prevIndex].focus();
+        }
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId !== '#') {
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
